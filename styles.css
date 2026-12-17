@@ -36,7 +36,7 @@
   --mast-h:66px;
   --shadow:0 1px 2px rgba(26,25,23,.03),0 10px 26px -20px rgba(26,25,23,.35);
 
-  --seigaiha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cdefs%3E%3Cpath id='f' d='M-30 0a30 30 0 0 1 60 0M-22 0a22 22 0 0 1 44 0M-15 0a15 15 0 0 1 30 0M-7 0a7 7 0 0 1 14 0'/%3E%3C/defs%3E%3Cg fill='none' stroke='%231D3557' stroke-opacity='.05' stroke-width='.7'%3E%3Cuse href='%23f' x='-30' y='0'/%3E%3Cuse href='%23f' x='30' y='0'/%3E%3Cuse href='%23f' x='90' y='0'/%3E%3Cuse href='%23f' x='0' y='30'/%3E%3Cuse href='%23f' x='60' y='30'/%3E%3Cuse href='%23f' x='-30' y='60'/%3E%3Cuse href='%23f' x='30' y='60'/%3E%3Cuse href='%23f' x='90' y='60'/%3E%3Cuse href='%23f' x='0' y='90'/%3E%3Cuse href='%23f' x='60' y='90'/%3E%3C/g%3E%3C/svg%3E");
+  --seigaiha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cdefs%3E%3Cpath id='f' d='M-30 0a30 30 0 0 1 60 0M-22 0a22 22 0 0 1 44 0M-15 0a15 15 0 0 1 30 0M-7 0a7 7 0 0 1 14 0'/%3E%3C/defs%3E%3Cg fill='none' stroke='%231D3557' stroke-opacity='.1' stroke-width='.7'%3E%3Cuse href='%23f' x='-30' y='0'/%3E%3Cuse href='%23f' x='30' y='0'/%3E%3Cuse href='%23f' x='90' y='0'/%3E%3Cuse href='%23f' x='0' y='30'/%3E%3Cuse href='%23f' x='60' y='30'/%3E%3Cuse href='%23f' x='-30' y='60'/%3E%3Cuse href='%23f' x='30' y='60'/%3E%3Cuse href='%23f' x='90' y='60'/%3E%3Cuse href='%23f' x='0' y='90'/%3E%3Cuse href='%23f' x='60' y='90'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -130,12 +130,12 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
 .hero::before{
   content:"";position:absolute;z-index:0;top:-70px;left:-260px;right:-260px;height:640px;
   background-image:var(--seigaiha);background-size:56px 56px;
-  opacity:.55;pointer-events:none;
+  opacity:.85;pointer-events:none;
   -webkit-mask-image:radial-gradient(58% 62% at 46% 30%,#000 0,rgba(0,0,0,.5) 46%,transparent 78%);
   mask-image:radial-gradient(58% 62% at 46% 30%,#000 0,rgba(0,0,0,.5) 46%,transparent 78%);
 }
 .hero__art{
-  position:absolute;z-index:0;right:-10px;bottom:0;width:min(720px,56%);height:268px;pointer-events:none;
+  position:absolute;z-index:0;right:6px;bottom:0;width:min(660px,52%);height:264px;pointer-events:none;
 }
 .hero__art svg{width:100%;height:100%;display:block;opacity:.9}
 .hero__rail{
