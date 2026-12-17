@@ -191,14 +191,25 @@
   }
 
   /* ---------------- 렌더: 칩 ---------------- */
+  var ICONS = {
+    donki: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 6.7h11.2l-1 8.5a1.4 1.4 0 0 1-1.4 1.2H6.8a1.4 1.4 0 0 1-1.4-1.2z"/><path d="M7.4 6.7V5.3a2.6 2.6 0 0 1 5.2 0v1.4"/></svg>',
+    conveni: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.6l6.2 10.6a1 1 0 0 1-.87 1.5H4.67a1 1 0 0 1-.87-1.5z"/><path d="M7.6 12.4h4.8"/></svg>',
+    drug: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="7.3" width="13.2" height="5.4" rx="2.7"/><path d="M10 7.3v5.4"/></svg>',
+    etc: '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 3.6H16a.4.4 0 0 1 .4.4v5.4l-6.7 6.7a1.2 1.2 0 0 1-1.7 0L4 12.1a1.2 1.2 0 0 1 0-1.7z"/><circle cx="12.9" cy="6.8" r="1"/></svg>'
+  };
+
   function renderChips() {
     var cat = state.cat;
     var list = (CFG.CATALOG && CFG.CATALOG[cat]) || [];
+    var ico = ICONS[cat] || ICONS.etc;
     var wrap = $('#chips');
     wrap.innerHTML = list.map(function (it, idx) {
-      return '<button type="button" class="chip" data-idx="' + idx + '" data-cat="' + cat + '">' +
-        '<span class="chip__n">' + esc(it.n) + '</span>' +
-        '<span class="chip__p">' + yen(it.p) + (it.k === 'x' ? ' · 면세 제외' : '') + '</span>' +
+      return '<button type="button" class="chip" data-idx="' + idx + '" data-cat="' + cat + '" style="--i:' + idx + '">' +
+        '<span class="chip__ico" aria-hidden="true">' + ico + '</span>' +
+        '<span class="chip__txt">' +
+          '<span class="chip__n">' + esc(it.n) + '</span>' +
+          '<span class="chip__p">' + yen(it.p) + (it.k === 'x' ? ' · 면세 제외' : '') + '</span>' +
+        '</span>' +
         '<span class="chip__add" aria-hidden="true">+</span>' +
         '</button>';
     }).join('');
@@ -243,13 +254,31 @@
 
   /* ---------------- 렌더: 요약 ---------------- */
   function barHTML(g) {
-    var pct = Math.min(100, Math.max(0, (g.pre / MIN) * 100));
-    return '<div class="gbar' + (g.ok ? ' is-done' : '') + '">' +
-      '<div class="gbar__top">' +
-        '<span class="gbar__label">' + g.label + '</span>' +
-        '<span class="gbar__val">' + fmt(g.pre) + ' / ' + fmt(MIN) + '엔' + (g.ok ? ' · 달성' : '') + '</span>' +
+    var span = Math.max(MIN * 1.28, g.pre * 1.1);
+    var basePct = Math.min(80, (MIN / span) * 100);
+    var fillPct = Math.min(100, Math.max(0, (g.pre / span) * 100));
+    var ticks = '';
+    for (var v = 1000; v < span - 1; v += 1000) {
+      var p = (v / span) * 100;
+      if (Math.abs(p - basePct) < 1.5) continue;
+      ticks += '<i class="tbar__tick" style="left:' + p.toFixed(2) + '%"></i>';
+    }
+    var val = fmt(g.pre) + ' / ' + fmt(MIN) + '엔' + (g.ok ? ' · 면세' : '');
+    if (g.overCap) val = fmt(g.pre) + '엔 · 한도 초과';
+    return '<div class="tbar' + (g.ok ? ' is-done' : '') + '">' +
+      '<div class="tbar__top">' +
+        '<span class="tbar__label">' + g.label + '</span>' +
+        '<span class="tbar__val">' + val + '</span>' +
       '</div>' +
-      '<div class="gbar__track"><i class="gbar__fill" style="width:' + pct.toFixed(1) + '%"></i></div>' +
+      '<div class="tbar__rail">' +
+        '<i class="tbar__fill" style="width:' + fillPct.toFixed(1) + '%"></i>' +
+        ticks +
+        '<i class="tbar__base" style="left:' + basePct.toFixed(1) + '%"></i>' +
+      '</div>' +
+      '<div class="tbar__scale">' +
+        '<span class="tbar__mark" style="left:' + basePct.toFixed(1) + '%">5,000</span>' +
+        '<span class="tbar__end">' + fmt(span) + '엔</span>' +
+      '</div>' +
     '</div>';
   }
 
@@ -282,6 +311,26 @@
     return '면세까지 ' + fmt(near.remain) + '엔';
   }
 
+  var lastStamp = false;
+  function setGaugePct(text, seal) {
+    var el = $('#gaugePct');
+    var gauge = $('#gauge');
+    if (seal) {
+      el.classList.add('is-seal');
+      el.textContent = 'TAX-FREE OK';
+      if (!lastStamp) {
+        el.style.animation = 'none';
+        void el.offsetWidth;
+        el.style.animation = '';
+      }
+    } else {
+      el.classList.remove('is-seal');
+      el.textContent = text;
+    }
+    gauge.classList.toggle('is-stamped', !!seal);
+    lastStamp = !!seal;
+  }
+
   function renderSummary() {
     var c = compute();
 
@@ -289,18 +338,20 @@
     $('#sumInclKrw').textContent = won(c.totalIncl * rate.per1);
     $('#sumPre').textContent = yen(c.totalPre);
 
-    // 게이지
+    // 면세 게이지 (티켓·룰러)
     var bars = $('#gaugeBars');
+    var stamped = c.refund > 0.5;
     if (!state.items.length) {
       bars.innerHTML = barHTML({ label: '합계', pre: 0, ok: false });
-      $('#gaugePct').textContent = '0%';
+      setGaugePct('0%', false);
     } else if (!c.groups.length) {
       bars.innerHTML = '';
-      $('#gaugePct').textContent = '—';
+      setGaugePct('—', false);
     } else {
       bars.innerHTML = c.groups.map(barHTML).join('');
-      $('#gaugePct').textContent = c.allOk ? '달성' :
+      var pct = stamped ? '' :
         Math.round(c.groups.reduce(function (a, b) { return a.pct >= b.pct ? a : b; }).pct) + '%';
+      setGaugePct(pct, stamped);
     }
     $('#gaugeMsg').innerHTML = statusHTML(c);
 
@@ -370,148 +421,242 @@
     var c = compute();
     if (!state.items.length) { toast('먼저 리스트에 뭔가 담아 주세요'); return; }
 
-    var W = 1080, P = 76;
-    var rows = state.items.slice(0, 10);
+    var W = 1080;
+    var rows = state.items.slice(0, 12);
     var more = state.items.length - rows.length;
-    var rowH = 64, extraH = more > 0 ? 46 : 0;
-    var H = 340 + rows.length * rowH + extraH + 56 + 300 + 120;
-    if (H < 1010) H = 1010;
+    var rowH = 64, stubH = 236;
+    var listH = 62 + rows.length * rowH + (more > 0 ? 40 : 0) + 14;
+    var cardH = listH + 28 + stubH + 20;
+    var top = 392;
+    var H = Math.max(1220, top + cardH + 290);
+
     var canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     var x = canvas.getContext('2d');
     var SANS = '"Malgun Gothic","Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
+    var SERIF = '"Instrument Serif",Georgia,"Times New Roman",serif';
+    var PAPER = '#F7F5F0', CARD = '#FFFDF9', INK = '#141414', INK2 = '#3A362F',
+        MUTED = '#6F6A60', FAINT = '#96907F', LINE = '#E2DBCC', RED = '#D9381E';
 
-    // 배경
-    x.fillStyle = '#F7F5F0';
-    x.fillRect(0, 0, W, H);
-    x.strokeStyle = '#E2DBCC';
-    x.lineWidth = 1;
-    x.strokeRect(32.5, 32.5, W - 65, H - 65);
-
-    // 헤더
-    x.fillStyle = '#D9381E';
-    x.font = '600 26px ' + SANS;
-    x.textAlign = 'left';
-    x.fillText('旅', P, 118);
-    x.fillStyle = '#141414';
-    x.font = '800 24px ' + SANS;
-    x.fillText('TABI CART', P + 44, 117);
-    x.fillStyle = '#6F6A60';
-    x.font = '500 19px ' + SANS;
-    x.textAlign = 'right';
-    var d = new Date();
-    x.fillText(d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate(), W - P, 117);
-
-    x.strokeStyle = '#E2DBCC';
-    x.beginPath(); x.moveTo(P, 148.5); x.lineTo(W - P, 148.5); x.stroke();
-
-    // 제목
-    x.textAlign = 'left';
-    x.fillStyle = '#141414';
-    x.font = '800 52px ' + SANS;
-    x.fillText('나의 일본 쇼핑 리스트', P, 232);
-    x.fillStyle = '#6F6A60';
-    x.font = '500 21px ' + SANS;
-    x.fillText('환율 100엔 = ' + rateLabel() + '원  ·  면세 기준 ' + fmt(MIN) + '엔(세전)', P, 272);
-
-    // 품목
-    var y = 340;
-    rows.forEach(function (it) {
-      x.textAlign = 'left';
-      x.fillStyle = '#141414';
-      x.font = '600 26px ' + SANS;
-      var name = it.name.length > 18 ? it.name.slice(0, 17) + '…' : it.name;
-      x.fillText(name, P, y);
-
-      x.textAlign = 'right';
-      x.fillStyle = '#6F6A60';
-      x.font = '500 20px ' + SANS;
-      x.fillText('× ' + it.qty + (it.kind === 'x' ? '  면세제외' : ''), W - P - 168, y);
-
-      x.fillStyle = '#141414';
-      x.font = '700 26px ' + SANS;
-      x.fillText('¥' + fmt(it.yen * it.qty), W - P, y);
-
-      x.strokeStyle = '#EDE7DA';
-      x.beginPath(); x.moveTo(P, y + 22.5); x.lineTo(W - P, y + 22.5); x.stroke();
-      y += rowH;
-    });
-    if (more > 0) {
-      x.textAlign = 'left';
-      x.fillStyle = '#96907F';
-      x.font = '500 21px ' + SANS;
-      x.fillText('외 ' + more + '개 품목', P, y + 6);
-      y += extraH;
+    function ls(v) { try { x.letterSpacing = v; } catch (e) {} }
+    function roundPath(rx, ry, rw, rh, r) {
+      x.beginPath();
+      if (x.roundRect) x.roundRect(rx, ry, rw, rh, r);
+      else x.rect(rx, ry, rw, rh);
+    }
+    function fitText(s, maxW, font) {
+      x.font = font;
+      if (x.measureText(s).width <= maxW) return s;
+      while (s.length > 1 && x.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+      return s + '…';
+    }
+    function dots(x1, x2, y) {
+      if (x2 - x1 < 16) return;
+      x.save();
+      x.strokeStyle = '#D7CEBB'; x.lineWidth = 2; x.lineCap = 'round';
+      x.setLineDash([1, 9]);
+      x.beginPath(); x.moveTo(x1, y); x.lineTo(x2, y); x.stroke();
+      x.restore();
     }
 
-    // 합계 박스
-    var by = y + 56;
-    var bh = 300;
-    x.fillStyle = '#FFFDF9';
-    x.strokeStyle = '#E2DBCC';
-    x.beginPath();
-    if (x.roundRect) x.roundRect(P, by, W - P * 2, bh, 18);
-    else x.rect(P, by, W - P * 2, bh);
-    x.fill(); x.stroke();
+    /* --- 종이 + 모눈 텍스처 --- */
+    x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
+    x.save();
+    x.strokeStyle = 'rgba(20,20,20,.05)'; x.lineWidth = 1;
+    for (var gx = 0; gx <= W; gx += 36) { x.beginPath(); x.moveTo(gx + .5, 0); x.lineTo(gx + .5, H); x.stroke(); }
+    for (var gy = 0; gy <= H; gy += 36) { x.beginPath(); x.moveTo(0, gy + .5); x.lineTo(W, gy + .5); x.stroke(); }
+    x.restore();
+    var rg = x.createRadialGradient(880, 60, 20, 880, 60, 720);
+    rg.addColorStop(0, 'rgba(217,56,30,.075)'); rg.addColorStop(1, 'rgba(217,56,30,0)');
+    x.fillStyle = rg; x.fillRect(0, 0, W, H);
 
-    var ix = P + 32, iy = by + 52;
-    x.textAlign = 'left';
-    x.fillStyle = '#6F6A60';
-    x.font = '500 21px ' + SANS;
-    x.fillText('상품 합계', ix, iy);
+    /* --- 프레임 --- */
+    x.strokeStyle = LINE; x.lineWidth = 2;
+    x.strokeRect(41, 41, W - 82, H - 82);
+
+    /* --- 헤더 --- */
+    var M = 82;
+    x.save();
+    x.strokeStyle = RED; x.lineWidth = 2;
+    roundPath(M, 92, 46, 46, 9); x.stroke();
+    x.fillStyle = RED; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '34px ' + SERIF;
+    x.fillText('旅', M + 23.5, 116);
+    x.restore();
+
+    x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+    x.fillStyle = INK; x.font = '800 26px ' + SANS;
+    ls('2.6px'); x.fillText('TABI CART', M + 62, 120); ls('0px');
+    x.fillStyle = MUTED; x.font = '500 15px ' + SANS;
+    x.fillText('일본 쇼핑 · 면세 계산기', M + 62, 142);
+
+    var d = new Date();
+    var dateStr = d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate();
     x.textAlign = 'right';
-    x.fillStyle = '#141414';
-    x.font = '700 24px ' + SANS;
-    x.fillText('¥' + fmt(c.totalIncl) + '  (' + won(c.totalIncl * rate.per1) + ')', W - P - 32, iy);
+    x.fillStyle = FAINT; x.font = '500 17px ' + SANS;
+    x.fillText(dateStr, W - M, 112);
+    x.font = '600 12px ' + SANS; ls('2px');
+    x.fillText('TAX-FREE RECEIPT', W - M, 138); ls('0px');
 
+    x.strokeStyle = LINE; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(M, 178.5); x.lineTo(W - M, 178.5); x.stroke();
+
+    /* --- 제목 --- */
     x.textAlign = 'left';
-    x.fillStyle = '#6F6A60';
-    x.font = '500 21px ' + SANS;
-    x.fillText('세전 합계', ix, iy + 46);
+    x.fillStyle = RED; x.font = 'italic 19px ' + SERIF; ls('3.4px');
+    x.fillText('SHOPPING LIST', M, 230); ls('0px');
+    x.fillStyle = INK; x.font = '800 53px ' + SANS; ls('-1.6px');
+    x.fillText('나의 일본 쇼핑 리스트', M, 294); ls('0px');
+    x.fillStyle = MUTED; x.font = '500 20px ' + SANS;
+    x.fillText('환율 100엔 = ' + rateLabel() + '원   ·   면세 기준 ' + fmt(MIN) + '엔(세전)', M, 336);
+
+    /* --- 작은 스탬프 (우상단) --- */
+    x.save();
+    x.translate(W - M - 96, 250); x.rotate(0.055);
+    x.strokeStyle = RED; x.lineWidth = 2;
+    roundPath(-80, -28, 160, 56, 4); x.stroke();
+    x.lineWidth = 1;
+    roundPath(-75, -23, 150, 46, 3); x.stroke();
+    x.fillStyle = RED; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '600 12px ' + SANS; ls('2.6px'); x.fillText('TAX-FREE', 0, -9); ls('0px');
+    x.font = '700 19px ' + SANS; ls('1.2px'); x.fillText('2026', 0, 12); ls('0px');
+    x.restore();
+    x.textBaseline = 'alphabetic';
+
+    /* --- 영수증 카드 --- */
+    var cardX = M, cardW = W - M * 2;
+    var cardY = top;
+
+    x.save();
+    x.shadowColor = 'rgba(20,20,20,.13)'; x.shadowBlur = 44; x.shadowOffsetY = 16;
+    x.fillStyle = CARD;
+    roundPath(cardX, cardY, cardW, cardH, 22); x.fill();
+    x.restore();
+    x.strokeStyle = LINE; x.lineWidth = 1.5;
+    roundPath(cardX, cardY, cardW, cardH, 22); x.stroke();
+
+    var innerX = cardX + 40, innerR = cardX + cardW - 40;
+    var y = cardY + 60;
+
+    /* 카드 안 열 제목 */
+    x.fillStyle = FAINT; x.font = '600 11px ' + SANS; ls('2px');
+    x.textAlign = 'left'; x.fillText('ITEM', innerX, y - 24);
+    x.fillText('QTY', innerR - 176, y - 24);
+    x.textAlign = 'right'; x.fillText('JPY', innerR, y - 24); ls('0px');
+
+    rows.forEach(function (it) {
+      x.textAlign = 'left';
+      var nameFont = '600 26px ' + SANS;
+      var name = fitText(it.name, 470, nameFont);
+      x.fillStyle = INK; x.font = nameFont;
+      x.fillText(name, innerX, y + 26);
+      var nw = x.measureText(name).width;
+
+      var kindTxt = it.kind === 'x' ? '면세제외' : it.kind === 'g' ? '일반' : '소모품';
+      x.font = '500 13px ' + SANS; x.fillStyle = FAINT;
+      x.fillText(kindTxt, innerX + nw + 12, y + 25);
+      var kw = x.measureText(kindTxt).width;
+
+      var qtyRight = innerR - 176;
+      dots(innerX + nw + kw + 24, qtyRight - 20, y + 17);
+
+      x.textAlign = 'right'; x.fillStyle = MUTED; x.font = '500 19px ' + SANS;
+      x.fillText('× ' + it.qty, qtyRight, y + 25);
+
+      x.fillStyle = INK; x.font = '700 26px ' + SANS;
+      x.fillText('¥' + fmt(it.yen * it.qty), innerR, y + 26);
+
+      y += rowH;
+    });
+
+    if (more > 0) {
+      x.textAlign = 'left'; x.fillStyle = FAINT; x.font = '500 19px ' + SANS;
+      x.fillText('외 ' + more + '개 품목', innerX, y + 6);
+    }
+
+    /* --- 절취선 + 펀치 구멍 --- */
+    var divY = cardY + listH + 28;
+    x.save();
+    x.strokeStyle = '#D9D1BF'; x.lineWidth = 2; x.setLineDash([10, 9]);
+    x.beginPath(); x.moveTo(cardX + 24, divY); x.lineTo(cardX + cardW - 24, divY); x.stroke();
+    x.restore();
+    [cardX, cardX + cardW].forEach(function (nx) {
+      x.save();
+      x.beginPath(); x.arc(nx, divY, 17, 0, Math.PI * 2);
+      x.fillStyle = PAPER; x.fill();
+      x.strokeStyle = LINE; x.lineWidth = 2; x.stroke();
+      x.restore();
+    });
+
+    /* --- 스텁(합계) --- */
+    var sy = divY + 36;
+    x.textAlign = 'left'; x.fillStyle = FAINT; x.font = '600 12px ' + SANS; ls('1.6px');
+    x.fillText('상품 합계', innerX, sy + 12);
+    x.fillText('세전 합계', innerX, sy + 58); ls('0px');
+
     x.textAlign = 'right';
-    x.fillStyle = '#3A362F';
-    x.font = '600 22px ' + SANS;
-    x.fillText('¥' + fmt(c.totalPre), W - P - 32, iy + 46);
+    x.fillStyle = INK; x.font = '600 21px ' + SANS;
+    x.fillText('¥' + fmt(c.totalIncl), innerR - 186, sy + 13);
+    x.fillStyle = MUTED; x.font = '500 18px ' + SANS;
+    x.fillText(won(c.totalIncl * rate.per1), innerR - 186, sy + 13 + 24);
+    x.fillStyle = MUTED; x.font = '600 19px ' + SANS;
+    x.fillText('¥' + fmt(c.totalPre), innerR - 186, sy + 59);
 
-    x.strokeStyle = '#EDE7DA';
-    x.beginPath(); x.moveTo(ix, iy + 76.5); x.lineTo(W - P - 32, iy + 76.5); x.stroke();
+    x.textAlign = 'left'; x.fillStyle = MUTED; x.font = '600 14px ' + SANS; ls('1px');
+    x.fillText(c.refund > 0 ? '면세 적용 시 결제' : '결제 예상', innerX, sy + 116); ls('0px');
+    x.fillStyle = INK; x.font = '800 60px ' + SANS; ls('-2px');
+    var amt = '¥' + fmt(c.payable);
+    x.fillText(amt, innerX, sy + 178); ls('0px');
+    var aw = x.measureText(amt).width;
+    x.fillStyle = MUTED; x.font = '600 21px ' + SANS;
+    x.fillText('약 ' + won(c.payable * rate.per1), innerX + aw + 14, sy + 172);
 
-    x.textAlign = 'left';
-    x.fillStyle = '#6F6A60';
-    x.font = '600 21px ' + SANS;
-    x.fillText(c.refund > 0 ? '면세 적용 시 결제' : '결제 예상', ix, iy + 132);
-    x.fillStyle = '#141414';
-    x.font = '800 54px ' + SANS;
-    var amountTxt = '¥' + fmt(c.payable);
-    x.fillText(amountTxt, ix, iy + 194);
-    var amountW = x.measureText(amountTxt).width;
-    x.fillStyle = '#6F6A60';
-    x.font = '600 24px ' + SANS;
-    x.fillText('약 ' + won(c.payable * rate.per1), ix + amountW + 16, iy + 188);
+    /* --- 도장 --- */
+    if (c.refund > 0.5) {
+      var cx = innerR - 78, cy = sy + 92, r = 72;
+      x.save();
+      x.translate(cx, cy); x.rotate(-0.21);
+      x.strokeStyle = RED; x.fillStyle = RED;
+      x.lineWidth = 3; x.beginPath(); x.arc(0, 0, r, 0, Math.PI * 2); x.stroke();
+      x.lineWidth = 1.3; x.beginPath(); x.arc(0, 0, r - 7, 0, Math.PI * 2); x.stroke();
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      ls('2.2px'); x.font = '600 11px ' + SANS; x.fillText('TAX-FREE', 0, -25); ls('0px');
+      x.font = '800 31px ' + SANS; x.fillText('OK', 0, 1);
+      x.font = '600 11px ' + SANS; x.fillText(won(c.refund * rate.per1) + ' 절약', 0, 27);
+      x.restore();
+      x.textBaseline = 'alphabetic';
+    } else {
+      var pill = c.groups.length ? statusShort(c) : '면세 대상 없음';
+      x.font = '700 14px ' + SANS;
+      var pw = Math.min(240, x.measureText(pill).width + 32);
+      x.fillStyle = '#F1ECE1';
+      roundPath(innerR - pw, sy + 66, pw, 40, 20); x.fill();
+      x.fillStyle = MUTED; x.textAlign = 'center';
+      x.fillText(pill, innerR - pw / 2, sy + 92);
+    }
 
-    // 상태 배지
-    var label = c.refund > 0
-      ? '면세 달성 · ' + won(c.refund * rate.per1) + ' 절약'
-      : statusShort(c);
-    x.font = '700 21px ' + SANS;
-    var tw = x.measureText(label).width;
-    var bx = W - P - 32 - tw - 36, bw = tw + 36, byy = by + bh - 66;
-    x.fillStyle = c.refund > 0 ? '#D9381E' : '#F1ECE1';
-    x.beginPath();
-    if (x.roundRect) x.roundRect(bx, byy, bw, 44, 22);
-    else x.rect(bx, byy, bw, 44);
-    x.fill();
-    x.fillStyle = c.refund > 0 ? '#FFFFFF' : '#6F6A60';
-    x.textAlign = 'center';
-    x.fillText(label, bx + bw / 2, byy + 29);
+    /* --- 푸터: 바코드 --- */
+    var fy = H - 214;
+    x.strokeStyle = LINE; x.lineWidth = 1.5;
+    x.beginPath(); x.moveTo(M, fy - 28.5); x.lineTo(W - M, fy - 28.5); x.stroke();
 
-    // 푸터
-    x.textAlign = 'left';
-    x.fillStyle = '#96907F';
-    x.font = '500 19px ' + SANS;
-    x.fillText('channe9079-lab.github.io/japan-cart', P, H - 62);
-    x.textAlign = 'right';
-    x.fillText('면세 기준은 세전 5,000엔', W - P, H - 62);
+    var bxp = M, bMax = M + 286, seed = 20261;
+    x.fillStyle = '#2A2620';
+    while (bxp < bMax) {
+      seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+      var wBar = 1 + (seed % 5);
+      if ((seed >> 5) % 3 !== 0) x.fillRect(bxp, fy, wBar, 52);
+      bxp += wBar + 2 + ((seed >> 9) % 4);
+    }
+    x.textAlign = 'left'; x.fillStyle = FAINT; x.font = '500 13px ' + SANS; ls('1.4px');
+    x.fillText('TABI CART · 2026', M, fy + 78); ls('0px');
+
+    x.textAlign = 'right'; x.fillStyle = FAINT; x.font = '500 15px ' + SANS;
+    x.fillText('channe9079-lab.github.io/japan-cart', W - M, fy + 26);
+    x.fillStyle = '#7E786B';
+    x.fillText('면세 기준은 세전 ' + fmt(MIN) + '엔', W - M, fy + 54);
+    x.font = '500 13px ' + SANS;
+    x.fillText('환율은 참고용 · 매장 면세 처리에 따라 달라집니다', W - M, fy + 80);
 
     var done = function (blob) {
       if (!blob) { toast('이미지를 만들지 못했어요'); return; }
@@ -592,11 +737,16 @@
       if (sec) sec.hidden = true;
       return;
     }
-    grid.innerHTML = items.map(function (it) {
+    grid.innerHTML = items.map(function (it, i) {
       var href = it.url || ('https://www.coupang.com/np/search?q=' + encodeURIComponent(it.searchQuery || it.title));
+      var num = (i + 1 < 10 ? '0' : '') + (i + 1);
       return '<a class="pcard" href="' + esc(href) + '" target="_blank" rel="noopener sponsored">' +
-        '<span class="pcard__tag">' + esc(it.tag || 'Pick') + '</span>' +
-        '<p class="pcard__title">' + esc(it.title) + '</p>' +
+        '<span class="pcard__idx" aria-hidden="true">' + num + '</span>' +
+        '<span class="pcard__ribbon">' +
+          '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" aria-hidden="true"><path d="M6 1.1v9.8M1.1 6h9.8M2.6 2.6l6.8 6.8M9.4 2.6l-6.8 6.8"/></svg>' +
+          'Editor&#8217;s Pick' +
+        '</span>' +
+        '<h3 class="pcard__title">' + esc(it.title) + '</h3>' +
         '<p class="pcard__desc">' + esc(it.desc) + '</p>' +
         '<span class="pcard__foot">' +
           '<span class="pcard__price">' + esc(it.price || '') + '</span>' +
@@ -658,9 +808,14 @@
       var list = (CFG.CATALOG || {})[btn.dataset.cat] || [];
       var it = list[Number(btn.dataset.idx)];
       if (!it) return;
-      btn.classList.remove('is-pop');
-      void btn.offsetWidth;
-      btn.classList.add('is-pop');
+      btn.classList.add('is-added');
+      var plus = btn.querySelector('.chip__add');
+      if (plus) plus.textContent = '✓';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function () {
+        btn.classList.remove('is-added');
+        if (plus) plus.textContent = '+';
+      }, 1000);
       addItem({ name: it.n, yen: it.p, kind: it.k, rate: it.r, qty: 1 });
       toast(it.n + ' 담았어요');
     });

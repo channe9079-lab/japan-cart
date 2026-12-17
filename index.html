@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#calc">계산기로 바로 가기</a>
@@ -58,8 +58,28 @@
 <main>
 
   <section class="hero">
+    <div class="hero__tex" aria-hidden="true"></div>
+    <svg class="hero__seal" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="sealArc" d="M120,120 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"></path>
+      </defs>
+      <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2.5 6"></circle>
+      <circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-width="1.1"></circle>
+      <circle cx="120" cy="120" r="62" fill="none" stroke="currentColor" stroke-width="1.1"></circle>
+      <text font-size="13" letter-spacing="3.6" fill="currentColor" font-family="Georgia,'Instrument Serif',serif">
+        <textPath href="#sealArc" startOffset="50%" text-anchor="middle">JAPAN · TAX-FREE · 2026 · JAPAN · TAX-FREE ·</textPath>
+      </text>
+      <text x="120" y="139" text-anchor="middle" font-family="'Instrument Serif',Georgia,serif" font-size="58" fill="currentColor">旅</text>
+      <text x="120" y="169" text-anchor="middle" font-size="9" letter-spacing="2.6" fill="currentColor" font-family="Georgia,serif">SHOPPING PASS</text>
+    </svg>
     <div class="hero__copy">
-      <p class="eyebrow">Japan Shopping &amp; Tax-Free Calculator</p>
+      <div class="hero__kicker">
+        <p class="eyebrow">Japan Shopping &amp; Tax-Free Calculator</p>
+        <div class="stamprow" aria-hidden="true">
+          <span class="stamp stamp--tax">TAX-FREE <b>2026</b></span>
+          <span class="stamp stamp--fx">JPY <i>&#8594;</i> KRW</span>
+        </div>
+      </div>
       <h1>일본 쇼핑은<br><span class="hl">면세까지</span><br>한 번에.</h1>
       <p class="lede">
         돈키호테에서 집어 든 것부터 편의점 삼각김밥까지, 탭으로 담으면
@@ -198,6 +218,7 @@
             <span class="gauge__pct" id="gaugePct">0%</span>
           </div>
           <div class="gauge__bars" id="gaugeBars"></div>
+          <div class="gauge__rule" aria-hidden="true"></div>
           <p class="gauge__foot">면세 기준 <b>5,000엔(세전)</b> · 소모품과 일반물품은 따로 합산</p>
         </div>
 
@@ -334,6 +355,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
