@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://channe9079-lab.github.io/japan-cart/sitemap.xml

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TABI CART — 일본 쇼핑·면세 계산기 (엔화 환율·면세 5,000엔 게이지)</title>
+<meta name="description" content="돈키호테·편의점·드럭스토어 인기 품목을 탭으로 담으면 엔화 결제 금액과 면세까지 남은 금액을 바로 계산합니다. 오늘의 엔화 환율 자동 적용, 세전/세후 전환, 리스트 저장·공유까지 무료.">
+<meta name="theme-color" content="#F7F5F0">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://channe9079-lab.github.io/japan-cart/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TABI CART">
+<meta property="og:title" content="TABI CART — 일본 쇼핑·면세 계산기">
+<meta property="og:description" content="일본 쇼핑은 면세까지 한 번에. 인기 품목을 탭으로 담으면 엔화·원화 결제 금액과 면세 5,000엔 게이지가 바로 나옵니다.">
+<meta property="og:url" content="https://channe9079-lab.github.io/japan-cart/">
+<meta property="og:image" content="https://channe9079-lab.github.io/japan-cart/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TABI CART — 일본 쇼핑·면세 계산기">
+<meta name="twitter:description" content="돈키호테·편의점 인기 품목 탭 한 번으로 엔화·면세 계산. 여행 가기 전에 저장해 두세요.">
+<meta name="twitter:image" content="https://channe9079-lab.github.io/japan-cart/assets/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23F7F5F0'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' rx='6' fill='none' stroke='%23D9381E' stroke-width='1.5'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23141414' text-anchor='middle'%3E%E6%97%85%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<header class="mast">
+  <div class="mast__in">
+    <a class="brand" href="./" aria-label="TABI CART 홈">
+      <span class="brand__seal" aria-hidden="true">旅</span>
+      <span class="brand__txt">
+        <b>TABI CART</b>
+        <i>일본 쇼핑 · 면세 계산기</i>
+      </span>
+    </a>
+    <div class="mast__meta">
+      <span class="mast__rate">
+        <span class="mast__k">100엔</span>
+        <b id="mastRate" class="num">—</b>
+        <span class="mast__u">원</span>
+      </span>
+      <span class="mast__save" id="mastSaved">자동 저장</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">Japan Shopping &amp; Tax-Free Calculator</p>
+      <h1>일본 쇼핑은<br><span class="hl">면세</span>까지<br>한 번에.</h1>
+      <p class="lede">
+        돈키호테에서 집어 든 것부터 편의점 삼각김밥까지, 탭으로 담으면
+        엔화 결제 금액과 면세까지 남은 금액이 바로 나옵니다.
+        여행 가서 그대로 쓰고, 친구에게 링크로 보내세요.
+      </p>
+      <ul class="hero__facts">
+        <li><b>5,000<small>엔</small></b><span>면세 기준<br>(세전)</span></li>
+        <li><b>1<small>탭</small></b><span>인기 품목<br>담기</span></li>
+        <li><b>0<small>원</small></b><span>가입 없이<br>무료</span></li>
+      </ul>
+    </div>
+
+    <aside class="ratecard" aria-labelledby="rateTitle">
+      <div class="ratecard__head">
+        <h2 id="rateTitle" class="kicker">오늘의 엔화</h2>
+        <span class="ratecard__src" id="rateSrc">불러오는 중</span>
+      </div>
+      <p class="ratecard__big">
+        <span class="ratecard__eq">100엔 =</span>
+        <span id="rateVal" class="num ratecard__num">—</span><span class="ratecard__won">원</span>
+      </p>
+      <p class="ratecard__sub"><span id="rateSub">1엔 —</span><span class="ratecard__dot">·</span><span id="rateTime">—</span></p>
+      <form class="rateform" id="rateForm">
+        <label for="rateInput">내 카드 환율로 바꾸기</label>
+        <div class="rateform__row">
+          <input id="rateInput" name="rate" type="text" inputmode="decimal" autocomplete="off"
+                 placeholder="예: 8.52 (또는 852)" aria-describedby="rateHint">
+          <button type="submit" class="btn btn--ink">적용</button>
+          <button type="button" id="rateReset" class="btn btn--ghost">자동</button>
+        </div>
+        <p class="rateform__hint" id="rateHint">트래블월렛·트래블로그 앱의 엔화 환율을 그대로 넣으세요. 1엔 기준도, 100엔 기준도 됩니다.</p>
+      </form>
+    </aside>
+
+    <span class="hero__vert" aria-hidden="true">旅の買い物帖</span>
+  </section>
+
+  <section class="calc" id="calc" aria-label="쇼핑 계산기">
+
+    <div class="calc__col">
+
+      <section class="block" aria-labelledby="pickTitle">
+        <div class="block__head">
+          <span class="block__num" aria-hidden="true">01</span>
+          <div>
+            <h2 id="pickTitle">담기</h2>
+            <p class="block__sub">탭 한 번이면 내 리스트에 들어갑니다. 가격은 매장 기준 대표 가격(세후)이에요.</p>
+          </div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="품목 카테고리">
+          <button class="tab is-on" role="tab" aria-selected="true" data-cat="donki">돈키호테</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="conveni">편의점</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="drug">드럭스토어</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="etc">기타</button>
+        </div>
+
+        <div class="chips" id="chips" role="tabpanel" aria-live="polite"></div>
+
+        <form class="manual" id="manualForm" autocomplete="off">
+          <p class="manual__title">직접 입력</p>
+          <div class="manual__grid">
+            <label class="fld fld--name">
+              <span>품명</span>
+              <input id="mName" type="text" placeholder="예: 유니클로 히트텍" maxlength="40">
+            </label>
+            <label class="fld">
+              <span>엔화 가격</span>
+              <input id="mPrice" type="text" inputmode="numeric" placeholder="1,080" maxlength="9" required>
+            </label>
+            <label class="fld fld--qty">
+              <span>수량</span>
+              <input id="mQty" type="text" inputmode="numeric" value="1" maxlength="3">
+            </label>
+            <label class="fld fld--kind">
+              <span>구분</span>
+              <select id="mKind">
+                <option value="c">소모품</option>
+                <option value="g">일반물품</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn--ink manual__btn">담기</button>
+          </div>
+          <p class="manual__hint">식품·화장품·의약품은 <b>소모품</b>, 가방·옷·잡화는 <b>일반물품</b>입니다. 면세 기준이 따로 계산돼요.</p>
+        </form>
+      </section>
+
+      <section class="block" aria-labelledby="listTitle">
+        <div class="block__head block__head--row">
+          <span class="block__num" aria-hidden="true">02</span>
+          <div class="block__headtxt">
+            <h2 id="listTitle">내 리스트 <span class="count" id="countBadge">0</span></h2>
+          </div>
+          <button type="button" class="linkbtn" id="clearAll" hidden>전체 삭제</button>
+        </div>
+
+        <div class="cart" id="cartRows"></div>
+
+        <div class="empty" id="cartEmpty">
+          <p class="empty__big">아직 비어 있어요.</p>
+          <p class="empty__sub">위에서 인기 품목을 탭하거나, 영수증 보며 직접 입력해 보세요.<br>담은 리스트는 이 기기에 자동 저장됩니다.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="summary" id="summary" aria-labelledby="sumTitle">
+      <div class="summary__inner">
+        <div class="block__head block__head--row">
+          <span class="block__num" aria-hidden="true">03</span>
+          <div class="block__headtxt">
+            <h2 id="sumTitle">계산 결과</h2>
+          </div>
+        </div>
+
+        <div class="seg" role="group" aria-label="가격 표시 기준">
+          <button type="button" class="seg__btn is-on" data-mode="taxin" aria-pressed="true">가격이 세후</button>
+          <button type="button" class="seg__btn" data-mode="taxex" aria-pressed="false">세전</button>
+        </div>
+        <p class="seg__hint" id="modeHint">매장 가격표처럼 세금 포함 가격으로 계산합니다.</p>
+
+        <dl class="rows">
+          <div class="rows__r">
+            <dt>상품 합계</dt>
+            <dd><b id="sumIncl" class="num">¥0</b><span id="sumInclKrw">0원</span></dd>
+          </div>
+          <div class="rows__r rows__r--soft">
+            <dt>세전 합계</dt>
+            <dd><span id="sumPre" class="num">¥0</span></dd>
+          </div>
+        </dl>
+
+        <div class="gauge" id="gauge" aria-live="polite">
+          <div class="gauge__top">
+            <p class="gauge__msg" id="gaugeMsg">면세 기준까지 5,000엔</p>
+            <span class="gauge__pct" id="gaugePct">0%</span>
+          </div>
+          <div class="gauge__bars" id="gaugeBars"></div>
+          <p class="gauge__foot">면세 기준 <b>5,000엔(세전)</b> · 소모품과 일반물품은 따로 합산</p>
+        </div>
+
+        <div class="pay" id="pay">
+          <div class="pay__label">면세 적용 시 결제</div>
+          <div class="pay__main">
+            <b class="num" id="payYen">¥0</b>
+            <span class="pay__krw" id="payKrw">0원</span>
+          </div>
+          <div class="pay__save" id="paySave" hidden><b id="saveYen">¥0</b> 절약 · <span id="saveKrw">0원</span></div>
+          <p class="pay__note" id="payNote">아직 면세 조건 전이에요. 합계 그대로 결제합니다.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn--ink btn--block" id="btnImg">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><circle cx="7.2" cy="7.8" r="1.3"/><path d="M3.2 14l4.3-4 3.2 3 2.3-2.1 3.8 3.6"/></svg>
+            리스트 이미지로 저장
+          </button>
+          <button type="button" class="btn btn--line btn--block" id="btnLink">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 11.6a3.2 3.2 0 0 0 4.6 0l2.2-2.2a3.2 3.2 0 0 0-4.6-4.6l-1 1"/><path d="M11.6 8.4a3.2 3.2 0 0 0-4.6 0L4.8 10.6a3.2 3.2 0 0 0 4.6 4.6l1-1"/></svg>
+            친구에게 링크로 보내기
+          </button>
+        </div>
+
+        <p class="fineprint">환율은 참고용이고, 실제 결제 금액은 카드사 환율·해외결제 수수료와 매장 면세 처리에 따라 달라집니다.</p>
+
+        <div class="adslot" data-slot="summary" hidden></div>
+      </div>
+    </aside>
+
+  </section>
+
+  <div class="adslot adslot--wide" data-slot="mid" hidden></div>
+
+  <section class="notes" aria-labelledby="notesTitle">
+    <div class="notes__head">
+      <p class="eyebrow">Tax-free, in short</p>
+      <h2 id="notesTitle">면세, 헷갈리는 것만 정리</h2>
+    </div>
+    <ol class="notes__list">
+      <li>
+        <span class="notes__n">01</span>
+        <h3>기준은 <em>세전</em> 5,000엔</h3>
+        <p>매장 가격표는 세금 포함이 보통이라, 감이 오게 하려면 <b>세후 5,500엔</b>쯤부터 면세선이라고 보면 됩니다. 위 계산기는 세전 기준으로 정확히 재 봅니다.</p>
+      </li>
+      <li>
+        <span class="notes__n">02</span>
+        <h3>소모품과 일반물품은 <em>따로</em></h3>
+        <p>식품·화장품·의약품(소모품)과 가방·옷 같은 일반물품은 합쳐서 5,000엔이 아니라, <b>각각</b> 5,000엔을 넘겨야 면세됩니다.</p>
+      </li>
+      <li>
+        <span class="notes__n">03</span>
+        <h3>소모품은 <em>50만 엔</em>까지</h3>
+        <p>소모품 합계가 500,000엔을 넘으면 그 매장에서는 면세 대상이 아닙니다. 고가 상품을 살 땐 계산서를 나누는 게 낫습니다.</p>
+      </li>
+      <li>
+        <span class="notes__n">04</span>
+        <h3>여권과 <em>봉인</em>, 30일</h3>
+        <p>면세에는 여권이 필요하고, 소모품은 개봉하지 않은 봉인 포장 그대로 <b>30일 안에</b> 반출해야 합니다. 계산대에서 여권부터 꺼내세요.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="picks" id="picks" aria-labelledby="picksTitle">
+    <div class="picks__head">
+      <div>
+        <p class="eyebrow">Before you fly</p>
+        <h2 id="picksTitle">여행 준비, 이 세 가지면 끝</h2>
+      </div>
+      <p class="picks__sub">현지에서 다시 결제할 일 없이, 미리 챙겨 가는 쪽이 쌉니다.</p>
+    </div>
+    <div class="picks__grid" id="picksGrid"></div>
+    <p class="picks__note" id="picksNote">일부 링크는 제휴 링크로, 구매 시 수수료를 받을 수 있습니다. 가격과 조건은 판매처 기준입니다.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <div class="faq__head">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faqTitle">자주 묻는 것</h2>
+    </div>
+    <div class="faq__list">
+      <details>
+        <summary>세전·세후 중 뭘 넣어야 하나요?</summary>
+        <p>일본 매장 계산대 앞에서 보는 가격표는 대부분 세금 포함(세후)입니다. 기본값인 <b>‘가격이 세후’</b>로 두면 되고, 세전으로 적힌 매장이나 계산서라면 <b>‘세전’</b>으로 바꾸세요.</p>
+      </details>
+      <details>
+        <summary>환율은 어디서 가져오나요?</summary>
+        <p>open.er-api.com의 기준 환율을 하루 한 번 받아 씁니다. 카드사 최종 환율은 여기에 <b>해외결제 수수료</b>가 붙어 조금 더 높습니다. 트래블월렛·트래블로그 환율을 직접 넣으면 그 값으로 계산합니다.</p>
+      </details>
+      <details>
+        <summary>술과 담배도 면세되나요?</summary>
+        <p>아니요. 주류와 담배는 일반 매장 즉시 면세 대상이 아닙니다. 출국할 때 면세점에서 사는 방식이고, 한도가 따로 정해져 있습니다.</p>
+      </details>
+      <details>
+        <summary>계산 금액과 영수증이 달라요.</summary>
+        <p>카드사 환율과 해외결제 수수료, 매장별 면세 처리(즉시 할인인지, 출국 때 환급인지) 차이 때문입니다. 이 계산기는 <b>대략 얼마인지</b>를 미리 가늠하는 용도로 쓰세요.</p>
+      </details>
+      <details>
+        <summary>인터넷이 없어도 되나요?</summary>
+        <p>리스트는 기기에 저장돼 새로고침하거나 앱을 닫아도 그대로 남습니다. 환율은 마지막으로 받은 값을 계속 쓰기 때문에, 일본에서 와이파이가 없어도 계산은 됩니다.</p>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__in">
+    <div class="foot__brand">
+      <span class="brand__seal brand__seal--sm" aria-hidden="true">旅</span>
+      <div>
+        <b>TABI CART</b>
+        <span>일본 쇼핑 · 면세 계산기</span>
+      </div>
+    </div>
+    <p class="foot__legal">
+      환율 출처 open.er-api.com · 면세 규정과 환율은 바뀔 수 있으니 결제 전 매장 안내를 확인하세요.<br>
+      일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다. © 2026 TABI CART
+    </p>
+  </div>
+</footer>
+
+<div class="mobilebar" id="mobileBar" aria-hidden="true">
+  <div class="mobilebar__l">
+    <span class="mobilebar__k">합계</span>
+    <b class="num" id="barYen">¥0</b>
+    <span class="mobilebar__sub" id="barSub">0원</span>
+  </div>
+  <div class="mobilebar__r">
+    <span class="mobilebar__badge" id="barBadge">면세까지 5,000엔</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
