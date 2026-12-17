@@ -135,9 +135,30 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   mask-image:radial-gradient(58% 62% at 46% 30%,#000 0,rgba(0,0,0,.5) 46%,transparent 78%);
 }
 .hero__art{
-  position:absolute;z-index:0;right:0;bottom:0;width:min(700px,54%);height:252px;pointer-events:none;
+  position:absolute;z-index:0;left:-24px;right:-24px;bottom:10px;height:52px;pointer-events:none;
+  background-image:var(--seigaiha);background-size:46px 46px;background-position:center bottom;
+  -webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.95) 30%,transparent 100%);
+  mask-image:linear-gradient(to top,rgba(0,0,0,.95) 30%,transparent 100%);
 }
-.hero__art svg{width:100%;height:100%;display:block;opacity:.9}
+.hero__quote{
+  position:absolute;z-index:0;right:26px;bottom:66px;width:170px;height:352px;
+  display:grid;place-items:center;pointer-events:none;
+}
+.hero__sundisc{
+  position:absolute;top:44px;width:148px;height:148px;border-radius:50%;
+  background:rgba(217,56,30,.055);border:1px solid rgba(217,56,30,.22);
+}
+.hero__quote-txt{
+  position:relative;writing-mode:vertical-rl;text-orientation:mixed;
+  font-family:var(--jp);font-size:15px;font-weight:500;letter-spacing:.36em;
+  color:rgba(29,53,87,.6);white-space:nowrap;
+}
+.hero__quote-seal{
+  position:absolute;bottom:2px;width:22px;height:22px;display:grid;place-items:center;
+  background:var(--verm);color:#FFF9F0;border-radius:2px;
+  font-family:var(--jp);font-size:12px;line-height:1;padding-bottom:1px;
+  box-shadow:inset 0 0 0 1px var(--verm),inset 0 0 0 2px rgba(255,249,240,.4);
+}
 .hero__rail{
   grid-column:1;display:flex;flex-direction:column;align-items:center;gap:14px;
   padding-top:2px;
@@ -774,7 +795,8 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   .hero__copy{grid-column:2}
   .ticket{grid-column:2;margin-top:34px;max-width:520px}
   .ticket__stamp{right:6px}
-  .hero__art{width:70%;height:250px;bottom:0}
+  .hero__art{left:-16px;right:-16px;height:44px}
+  .hero__quote{display:none}
   .manual__grid{grid-template-columns:1fr 1fr .7fr 1fr;grid-template-areas:"name price qty kind" "btn btn btn btn"}
   .manual__btn{grid-area:btn;margin-top:2px}
   .fld--name{grid-area:name}.fld--qty{grid-area:qty}.fld--kind{grid-area:kind}
@@ -795,6 +817,7 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   .hero__rail{display:none}
   .hero::before{top:-40px;left:-120px;right:-120px;height:420px;background-size:48px 48px;opacity:.5}
   .hero__art{display:none}
+  .hero__quote{display:none}
   .hero h1{font-size:clamp(36px,10.4vw,48px)}
   .eyebrow{margin-bottom:16px;gap:5px}
   .eyebrow__jp{font-size:12px;letter-spacing:.2em}
