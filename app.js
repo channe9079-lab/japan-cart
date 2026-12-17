@@ -776,7 +776,8 @@
     }
     grid.innerHTML = items.map(function (it, i) {
       var href = it.url || ('https://www.coupang.com/np/search?q=' + encodeURIComponent(it.searchQuery || it.title));
-      var num = (i + 1 < 10 ? '0' : '') + (i + 1);
+      var KANJI = ['壱', '弐', '参', '四', '五', '六'];
+      var num = KANJI[i] || String(i + 1);
       return '<a class="pcard" href="' + esc(href) + '" target="_blank" rel="noopener sponsored">' +
         '<span class="pcard__idx" aria-hidden="true">' + num + '</span>' +
         '<span class="pcard__ribbon">' +
