@@ -141,20 +141,22 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   mask-image:linear-gradient(to top,rgba(0,0,0,.95) 30%,transparent 100%);
 }
 .hero__quote{
-  position:absolute;z-index:0;right:26px;bottom:66px;width:170px;height:352px;
-  display:grid;place-items:center;pointer-events:none;
+  position:absolute;z-index:0;right:34px;bottom:74px;width:170px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  pointer-events:none;
 }
 .hero__sundisc{
-  position:absolute;top:44px;width:148px;height:148px;border-radius:50%;
-  background:rgba(217,56,30,.055);border:1px solid rgba(217,56,30,.22);
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:154px;height:154px;border-radius:50%;
+  background:rgba(217,56,30,.05);border:1px solid rgba(217,56,30,.2);
 }
 .hero__quote-txt{
   position:relative;writing-mode:vertical-rl;text-orientation:mixed;
-  font-family:var(--jp);font-size:15px;font-weight:500;letter-spacing:.36em;
-  color:rgba(29,53,87,.6);white-space:nowrap;
+  font-family:var(--jp);font-size:13.5px;font-weight:500;letter-spacing:.24em;
+  color:rgba(29,53,87,.62);white-space:nowrap;
 }
 .hero__quote-seal{
-  position:absolute;bottom:2px;width:22px;height:22px;display:grid;place-items:center;
+  position:relative;width:22px;height:22px;display:grid;place-items:center;
   background:var(--verm);color:#FFF9F0;border-radius:2px;
   font-family:var(--jp);font-size:12px;line-height:1;padding-bottom:1px;
   box-shadow:inset 0 0 0 1px var(--verm),inset 0 0 0 2px rgba(255,249,240,.4);
