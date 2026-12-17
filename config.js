@@ -70,7 +70,7 @@ window.TABI_CONFIG = {
   ],
 
   /* --- 수익화: 애드센스 (승인 후 채우세요) --- */
-  ADSENSE_CLIENT: '',              // 예: 'ca-pub-1234567890123456'
+  ADSENSE_CLIENT: 'ca-pub-5892789078530921',   // 애드센스 게시자 ID (index.html 의 스크립트와 동일)
   AD_SLOTS: {
     summary: '',                   // 계산 결과 카드 하단
     mid: ''                        // 면세 정리 섹션 위 (가로형)

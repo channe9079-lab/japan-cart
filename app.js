@@ -764,11 +764,14 @@
   function mountAds() {
     var client = CFG.ADSENSE_CLIENT;
     if (!client) return;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
-    s.crossOrigin = 'anonymous';
-    document.head.appendChild(s);
+    // index.html <head> 에 이미 같은 스크립트가 있으면 중복 삽입하지 않는다
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+      s.crossOrigin = 'anonymous';
+      document.head.appendChild(s);
+    }
 
     $$('.adslot').forEach(function (el) {
       var slot = (CFG.AD_SLOTS || {})[el.dataset.slot];
