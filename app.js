@@ -428,7 +428,7 @@
     var listH = 62 + rows.length * rowH + (more > 0 ? 40 : 0) + 14;
     var cardH = listH + 28 + stubH + 20;
     var top = 392;
-    var H = Math.max(1220, top + cardH + 290);
+    var H = Math.min(1920, Math.max(1350, top + cardH + 290));
 
     var canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
@@ -525,7 +525,8 @@
 
     /* --- 영수증 카드 --- */
     var cardX = M, cardW = W - M * 2;
-    var cardY = top;
+    var extra = H - (top + cardH + 290);
+    var cardY = top + Math.round(Math.max(0, extra) * 0.55);
 
     x.save();
     x.shadowColor = 'rgba(20,20,20,.13)'; x.shadowBlur = 44; x.shadowOffsetY = 16;
@@ -600,7 +601,7 @@
     x.fillText(kwrTxt, innerR - 186, sy + 13);
     var kwrW = x.measureText(kwrTxt).width;
     x.fillStyle = INK; x.font = '600 21px ' + SANS;
-    x.fillText('¥' + fmt(c.totalIncl), innerR - 186 - kwrW - 9, sy + 13);
+    x.fillText('¥' + fmt(c.totalIncl), innerR - 186 - kwrW - 14, sy + 13);
     x.fillStyle = MUTED; x.font = '600 19px ' + SANS;
     x.fillText('¥' + fmt(c.totalPre), innerR - 186, sy + 59);
 
