@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TABI CART — 일본 쇼핑·면세 계산기 (엔화 환율·면세 5,000엔 게이지)</title>
 <meta name="description" content="돈키호테·편의점·드럭스토어 인기 품목을 탭으로 담으면 엔화 결제 금액과 면세까지 남은 금액을 바로 계산합니다. 오늘의 엔화 환율 자동 적용, 세전/세후 전환, 리스트 저장·공유까지 무료.">
-<meta name="theme-color" content="#F7F5F0">
+<meta name="theme-color" content="#F6F1E7">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://channe9079-lab.github.io/japan-cart/">
 
@@ -23,14 +23,14 @@
 <meta name="twitter:description" content="돈키호테·편의점 인기 품목 탭 한 번으로 엔화·면세 계산. 여행 가기 전에 저장해 두세요.">
 <meta name="twitter:image" content="https://channe9079-lab.github.io/japan-cart/assets/og.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23F7F5F0'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' rx='6' fill='none' stroke='%23D9381E' stroke-width='1.5'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' fill='%23141414' text-anchor='middle'%3E%E6%97%85%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23F6F1E7'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' rx='6' fill='none' stroke='%23D9381E' stroke-width='1.5'/%3E%3Ctext x='32' y='43' font-family='serif' font-size='27' fill='%231A1917' text-anchor='middle'%3E%E6%97%85%3C/text%3E%3C/svg%3E">
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css?v=12">
 
 <!-- Google AdSense (사이트 소유 확인 + 광고 로드) -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5892789078530921" crossorigin="anonymous"></script>
@@ -44,12 +44,12 @@
       <span class="brand__seal" aria-hidden="true">旅</span>
       <span class="brand__txt">
         <b>TABI CART</b>
-        <i>일본 쇼핑 · 면세 계산기</i>
+        <i>日本の買い物 · 免税計算機</i>
       </span>
     </a>
     <div class="mast__meta">
       <span class="mast__rate">
-        <span class="mast__k">100엔</span>
+        <span class="mast__k">100<small>円</small></span>
         <b id="mastRate" class="num">—</b>
         <span class="mast__u">원</span>
       </span>
@@ -61,23 +61,48 @@
 <main>
 
   <section class="hero">
-    <div class="hero__tex" aria-hidden="true"></div>
-    <svg class="hero__seal" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
-      <defs>
-        <path id="sealArc" d="M120,120 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0"></path>
-      </defs>
-      <circle cx="120" cy="120" r="112" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2.5 6"></circle>
-      <circle cx="120" cy="120" r="100" fill="none" stroke="currentColor" stroke-width="1.1"></circle>
-      <circle cx="120" cy="120" r="62" fill="none" stroke="currentColor" stroke-width="1.1"></circle>
-      <text font-size="13" letter-spacing="3.6" fill="currentColor" font-family="Georgia,'Instrument Serif',serif">
-        <textPath href="#sealArc" startOffset="50%" text-anchor="middle">JAPAN · TAX-FREE · 2026 · JAPAN · TAX-FREE ·</textPath>
-      </text>
-      <text x="120" y="139" text-anchor="middle" font-family="'Instrument Serif',Georgia,serif" font-size="58" fill="currentColor">旅</text>
-      <text x="120" y="169" text-anchor="middle" font-size="9" letter-spacing="2.6" fill="currentColor" font-family="Georgia,serif">SHOPPING PASS</text>
-    </svg>
+    <div class="hero__art" aria-hidden="true">
+      <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <linearGradient id="fujiG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1D3557" stop-opacity=".17"/>
+            <stop offset="1" stop-color="#1D3557" stop-opacity=".03"/>
+          </linearGradient>
+          <linearGradient id="fadeG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F6F1E7" stop-opacity="1"/>
+            <stop offset=".55" stop-color="#F6F1E7" stop-opacity="0"/>
+            <stop offset="1" stop-color="#F6F1E7" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <circle cx="930" cy="128" r="86" fill="#D9381E" fill-opacity=".075"/>
+        <circle cx="930" cy="128" r="86" fill="none" stroke="#D9381E" stroke-opacity=".13"/>
+        <path d="M660 250 C 745 240 880 176 930 132 C 980 176 1115 240 1200 250 Z" fill="url(#fujiG)" stroke="#1D3557" stroke-opacity=".16" stroke-width="1.1"/>
+        <g stroke="#1D3557" stroke-opacity=".1" fill="none" stroke-width="1">
+          <path d="M0 244 h1440"/>
+          <path d="M-40 250 a40 40 0 0 1 80 0 M40 250 a40 40 0 0 1 80 0 M120 250 a40 40 0 0 1 80 0 M200 250 a40 40 0 0 1 80 0 M280 250 a40 40 0 0 1 80 0 M360 250 a40 40 0 0 1 80 0 M440 250 a40 40 0 0 1 80 0 M520 250 a40 40 0 0 1 80 0 M600 250 a40 40 0 0 1 80 0 M680 250 a40 40 0 0 1 80 0 M760 250 a40 40 0 0 1 80 0 M840 250 a40 40 0 0 1 80 0 M920 250 a40 40 0 0 1 80 0 M1000 250 a40 40 0 0 1 80 0 M1080 250 a40 40 0 0 1 80 0 M1160 250 a40 40 0 0 1 80 0 M1240 250 a40 40 0 0 1 80 0 M1320 250 a40 40 0 0 1 80 0 M1400 250 a40 40 0 0 1 80 0"/>
+          <path d="M-40 250 a26 26 0 0 1 52 0 M12 250 a26 26 0 0 1 52 0 M64 250 a26 26 0 0 1 52 0 M116 250 a26 26 0 0 1 52 0 M168 250 a26 26 0 0 1 52 0 M220 250 a26 26 0 0 1 52 0 M272 250 a26 26 0 0 1 52 0 M324 250 a26 26 0 0 1 52 0 M376 250 a26 26 0 0 1 52 0 M428 250 a26 26 0 0 1 52 0 M480 250 a26 26 0 0 1 52 0 M532 250 a26 26 0 0 1 52 0 M584 250 a26 26 0 0 1 52 0 M636 250 a26 26 0 0 1 52 0 M688 250 a26 26 0 0 1 52 0 M740 250 a26 26 0 0 1 52 0 M792 250 a26 26 0 0 1 52 0 M844 250 a26 26 0 0 1 52 0 M896 250 a26 26 0 0 1 52 0 M948 250 a26 26 0 0 1 52 0 M1000 250 a26 26 0 0 1 52 0 M1052 250 a26 26 0 0 1 52 0 M1104 250 a26 26 0 0 1 52 0 M1156 250 a26 26 0 0 1 52 0 M1208 250 a26 26 0 0 1 52 0 M1260 250 a26 26 0 0 1 52 0 M1312 250 a26 26 0 0 1 52 0 M1364 250 a26 26 0 0 1 52 0 M1416 250 a26 26 0 0 1 52 0"/>
+        </g>
+        <g stroke="#D9381E" stroke-opacity=".2" fill="none" stroke-width="3" stroke-linecap="square">
+          <path d="M186 250 v-40 M232 250 v-40"/>
+          <path d="M172 206 h74"/>
+          <path d="M176 219 h66"/>
+          <path d="M178 206 l8 -12 M240 206 l-8 -12"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero__rail" aria-hidden="true">
+      <span class="hero__railseal">旅</span>
+      <span class="hero__railtext">旅の買い物メモ</span>
+      <span class="hero__raildot"></span>
+    </div>
+
     <div class="hero__copy">
-      <p class="eyebrow">Japan Shopping &amp; Tax-Free Calculator</p>
-      <h1>일본 쇼핑은<br><span class="hl">면세까지</span><br>한 번에.</h1>
+      <p class="eyebrow">
+        <span class="eyebrow__jp">日本の買い物 · 免税計算機</span>
+        <span class="eyebrow__en">Japan Shopping &amp; Tax-Free Calculator</span>
+      </p>
+      <h1>일본 쇼핑은<br><span class="kanji">免税</span>까지<br>한 번에.</h1>
       <div class="stamprow" aria-hidden="true">
         <span class="stamp stamp--tax">TAX-FREE <b>2026</b></span>
         <span class="stamp stamp--fx">JPY <i>&#8594;</i> KRW</span>
@@ -88,32 +113,42 @@
         여행 가서 그대로 쓰고, 친구에게 링크로 보내세요.
       </p>
       <ul class="hero__facts">
-        <li><b>5,000<small>엔</small></b><span>면세 기준<br>(세전)</span></li>
-        <li><b>1<small>탭</small></b><span>인기 품목<br>담기</span></li>
+        <li><b>5,000<small>円</small></b><span>면세 기준<br>(세전)</span></li>
+        <li><b>1<small>タップ</small></b><span>인기 품목<br>담기</span></li>
         <li><b>0<small>원</small></b><span>가입 없이<br>무료</span></li>
       </ul>
     </div>
 
-    <aside class="ratecard" aria-labelledby="rateTitle">
-      <div class="ratecard__head">
-        <h2 id="rateTitle" class="kicker">오늘의 엔화</h2>
-        <span class="ratecard__src" id="rateSrc">불러오는 중</span>
+    <aside class="ticket" aria-labelledby="rateTitle">
+      <div class="ticket__band">
+        <span class="ticket__mark">TABI CART <i>旅券</i></span>
+        <span class="ticket__no">No. <b id="ticketNo">2026.12.17</b></span>
       </div>
-      <p class="ratecard__big">
-        <span class="ratecard__eq">100엔 =</span>
-        <span id="rateVal" class="num ratecard__num">—</span><span class="ratecard__won">원</span>
-      </p>
-      <p class="ratecard__sub"><span id="rateSub">1엔 —</span><span class="ratecard__dot">·</span><span id="rateTime">—</span></p>
-      <form class="rateform" id="rateForm">
-        <label for="rateInput">내 카드 환율로 바꾸기</label>
-        <div class="rateform__row">
-          <input id="rateInput" name="rate" type="text" inputmode="decimal" autocomplete="off"
-                 placeholder="예: 8.52 (또는 852)" aria-describedby="rateHint">
-          <button type="submit" class="btn btn--ink">적용</button>
-          <button type="button" id="rateReset" class="btn btn--ghost">자동</button>
+      <div class="ticket__body">
+        <div class="ticket__head">
+          <h2 id="rateTitle" class="ticket__label">今日の円相場</h2>
+          <span class="ticket__src" id="rateSrc">불러오는 중</span>
         </div>
-        <p class="rateform__hint" id="rateHint">트래블월렛·트래블로그 앱의 엔화 환율을 그대로 넣으세요. 1엔 기준도, 100엔 기준도 됩니다.</p>
-      </form>
+        <p class="ticket__big">
+          <span class="ticket__eq">100円 =</span>
+          <span id="rateVal" class="num ticket__num">—</span><span class="ticket__won">원</span>
+        </p>
+        <p class="ticket__sub"><span id="rateSub">1엔 —</span><span class="ticket__dot">·</span><span id="rateTime">—</span></p>
+
+        <div class="ticket__perf" aria-hidden="true"></div>
+
+        <form class="rateform" id="rateForm">
+          <label for="rateInput">내 카드 환율로 바꾸기</label>
+          <div class="rateform__row">
+            <input id="rateInput" name="rate" type="text" inputmode="decimal" autocomplete="off"
+                   placeholder="예: 8.52 (또는 852)" aria-describedby="rateHint">
+            <button type="submit" class="btn btn--ink">적용</button>
+            <button type="button" id="rateReset" class="btn btn--ghost">자동</button>
+          </div>
+          <p class="rateform__hint" id="rateHint">트래블월렛·트래블로그 앱의 엔화 환율을 그대로 넣으세요. 1엔 기준도, 100엔 기준도 됩니다.</p>
+        </form>
+      </div>
+      <span class="ticket__stamp" aria-hidden="true">検印</span>
     </aside>
 
   </section>
@@ -124,9 +159,9 @@
 
       <section class="block" aria-labelledby="pickTitle">
         <div class="block__head">
-          <span class="block__num" aria-hidden="true">01</span>
+          <span class="block__num" aria-hidden="true">壱</span>
           <div>
-            <h2 id="pickTitle">담기</h2>
+            <h2 id="pickTitle">담기 <span class="block__jp">棚から選ぶ</span></h2>
             <p class="block__sub">탭 한 번이면 내 리스트에 들어갑니다. 가격은 매장 기준 대표 가격(세후)이에요.</p>
           </div>
         </div>
@@ -141,7 +176,7 @@
         <div class="chips" id="chips" role="tabpanel" aria-live="polite"></div>
 
         <form class="manual" id="manualForm" autocomplete="off">
-          <p class="manual__title">직접 입력</p>
+          <p class="manual__title">직접 입력 <span>手書き</span></p>
           <div class="manual__grid">
             <label class="fld fld--name">
               <span>품명</span>
@@ -170,9 +205,9 @@
 
       <section class="block" aria-labelledby="listTitle">
         <div class="block__head block__head--row">
-          <span class="block__num" aria-hidden="true">02</span>
+          <span class="block__num" aria-hidden="true">弐</span>
           <div class="block__headtxt">
-            <h2 id="listTitle">내 리스트 <span class="count" id="countBadge">0</span></h2>
+            <h2 id="listTitle">내 리스트 <span class="block__jp">籠のなか</span> <span class="count" id="countBadge">0</span></h2>
           </div>
           <button type="button" class="linkbtn" id="clearAll" hidden>전체 삭제</button>
         </div>
@@ -189,10 +224,11 @@
 
     <aside class="summary" id="summary" aria-labelledby="sumTitle">
       <div class="summary__inner">
-        <div class="block__head block__head--row">
-          <span class="block__num" aria-hidden="true">03</span>
+        <div class="summary__head">
+          <span class="block__num" aria-hidden="true">参</span>
           <div class="block__headtxt">
-            <h2 id="sumTitle">계산 결과</h2>
+            <h2 id="sumTitle">계산 결과 <span class="block__jp">お会計</span></h2>
+            <p class="summary__receipt">免税計算書 · TAX-FREE RECEIPT</p>
           </div>
         </div>
 
@@ -256,27 +292,30 @@
 
   <section class="notes" aria-labelledby="notesTitle">
     <div class="notes__head">
-      <p class="eyebrow">Tax-free, in short</p>
+      <p class="eyebrow">
+        <span class="eyebrow__jp">免税の心得</span>
+        <span class="eyebrow__en">Tax-free, in short</span>
+      </p>
       <h2 id="notesTitle">면세, 헷갈리는 것만 정리</h2>
     </div>
     <ol class="notes__list">
       <li>
-        <span class="notes__n">01</span>
+        <span class="notes__n" aria-hidden="true">壱</span>
         <h3>기준은 <em>세전</em> 5,000엔</h3>
         <p>매장 가격표는 세금 포함이 보통이라, 감이 오게 하려면 <b>세후 5,500엔</b>쯤부터 면세선이라고 보면 됩니다. 위 계산기는 세전 기준으로 정확히 재 봅니다.</p>
       </li>
       <li>
-        <span class="notes__n">02</span>
+        <span class="notes__n" aria-hidden="true">弐</span>
         <h3>소모품과 일반물품은 <em>따로</em></h3>
         <p>식품·화장품·의약품(소모품)과 가방·옷 같은 일반물품은 합쳐서 5,000엔이 아니라, <b>각각</b> 5,000엔을 넘겨야 면세됩니다.</p>
       </li>
       <li>
-        <span class="notes__n">03</span>
+        <span class="notes__n" aria-hidden="true">参</span>
         <h3>소모품은 <em>50만 엔</em>까지</h3>
         <p>소모품 합계가 500,000엔을 넘으면 그 매장에서는 면세 대상이 아닙니다. 고가 상품을 살 땐 계산서를 나누는 게 낫습니다.</p>
       </li>
       <li>
-        <span class="notes__n">04</span>
+        <span class="notes__n" aria-hidden="true">四</span>
         <h3>여권과 <em>봉인</em>, 30일</h3>
         <p>면세에는 여권이 필요하고, 소모품은 개봉하지 않은 봉인 포장 그대로 <b>30일 안에</b> 반출해야 합니다. 계산대에서 여권부터 꺼내세요.</p>
       </li>
@@ -286,7 +325,10 @@
   <section class="picks" id="picks" aria-labelledby="picksTitle">
     <div class="picks__head">
       <div>
-        <p class="eyebrow">Before you fly</p>
+        <p class="eyebrow">
+          <span class="eyebrow__jp">旅支度</span>
+          <span class="eyebrow__en">Before you fly</span>
+        </p>
         <h2 id="picksTitle">여행 준비, 이 정도면 끝</h2>
       </div>
       <p class="picks__sub">현지에서 다시 결제할 일 없이, 미리 챙겨 가는 쪽이 쌉니다.</p>
@@ -297,7 +339,10 @@
 
   <section class="faq" aria-labelledby="faqTitle">
     <div class="faq__head">
-      <p class="eyebrow">Questions</p>
+      <p class="eyebrow">
+        <span class="eyebrow__jp">よくある質問</span>
+        <span class="eyebrow__en">Questions</span>
+      </p>
       <h2 id="faqTitle">자주 묻는 것</h2>
     </div>
     <div class="faq__list">
@@ -332,9 +377,10 @@
       <span class="brand__seal brand__seal--sm" aria-hidden="true">旅</span>
       <div>
         <b>TABI CART</b>
-        <span>일본 쇼핑 · 면세 계산기</span>
+        <span>日本の買い物 · 免税計算機</span>
       </div>
     </div>
+    <p class="foot__jp" aria-hidden="true">いい旅を。</p>
     <p class="foot__legal">
       환율 출처 open.er-api.com · 면세 규정과 환율은 바뀔 수 있으니 결제 전 매장 안내를 확인하세요.<br>
       일부 링크는 제휴 링크이며, 구매 시 수수료를 받을 수 있습니다. © 2026 TABI CART
@@ -356,6 +402,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js?v=4"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
