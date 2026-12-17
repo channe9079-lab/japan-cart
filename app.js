@@ -595,10 +595,12 @@
     x.fillText('세전 합계', innerX, sy + 58); ls('0px');
 
     x.textAlign = 'right';
+    x.fillStyle = MUTED; x.font = '500 16px ' + SANS;
+    var kwrTxt = won(c.totalIncl * rate.per1);
+    x.fillText(kwrTxt, innerR - 186, sy + 13);
+    var kwrW = x.measureText(kwrTxt).width;
     x.fillStyle = INK; x.font = '600 21px ' + SANS;
-    x.fillText('¥' + fmt(c.totalIncl), innerR - 186, sy + 13);
-    x.fillStyle = MUTED; x.font = '500 18px ' + SANS;
-    x.fillText(won(c.totalIncl * rate.per1), innerR - 186, sy + 13 + 24);
+    x.fillText('¥' + fmt(c.totalIncl), innerR - 186 - kwrW - 9, sy + 13);
     x.fillStyle = MUTED; x.font = '600 19px ' + SANS;
     x.fillText('¥' + fmt(c.totalPre), innerR - 186, sy + 59);
 
