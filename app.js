@@ -492,7 +492,7 @@
 
     /* --- 와시 종이 + 세이가이하 물결 --- */
     x.fillStyle = PAPER; x.fillRect(0, 0, W, H);
-    seigaiha(-62, 24, W + 62, H + 24, 62, 0.055);
+    seigaiha(-66, 24, W + 66, H + 24, 66, 0.038);
 
     /* --- 붉은 해 --- */
     var sg = x.createRadialGradient(842, 246, 8, 842, 246, 150);
