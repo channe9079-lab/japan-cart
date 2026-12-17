@@ -112,13 +112,13 @@ main{max-width:1180px;margin:0 auto;padding:0 28px}
 }
 .hero > *{position:relative;z-index:1}
 .hero__tex{
-  position:absolute;z-index:0;top:-90px;left:-40vw;right:-40vw;height:600px;pointer-events:none;
+  position:absolute;z-index:0;top:-90px;left:0;right:0;height:600px;pointer-events:none;
   background-image:
     linear-gradient(to right,var(--grid) 1px,transparent 1px),
     linear-gradient(to bottom,var(--grid) 1px,transparent 1px);
   background-size:34px 34px;
-  -webkit-mask-image:radial-gradient(46% 70% at 34% 26%,#000 0,rgba(0,0,0,.55) 52%,transparent 82%);
-  mask-image:radial-gradient(46% 70% at 34% 26%,#000 0,rgba(0,0,0,.55) 52%,transparent 82%);
+  -webkit-mask-image:radial-gradient(42% 72% at 32% 26%,#000 0,rgba(0,0,0,.55) 52%,transparent 82%);
+  mask-image:radial-gradient(42% 72% at 32% 26%,#000 0,rgba(0,0,0,.55) 52%,transparent 82%);
 }
 .hero__seal{
   position:absolute;z-index:0;right:-52px;top:-70px;width:344px;height:344px;
@@ -502,6 +502,9 @@ main{max-width:1180px;margin:0 auto;padding:0 28px}
 .adslot{margin-top:18px;overflow:hidden;border-radius:var(--r-sm)}
 .adslot--wide{max-width:none;margin:32px 0 0;overflow:hidden}
 .adslot[hidden]{display:none}
+/* 광고가 채워지지 않으면 빈 공간을 남기지 않는다 */
+.adslot ins[data-ad-status="unfilled"]{display:none !important}
+.adslot:has(ins[data-ad-status="unfilled"]){display:none}
 
 /* ---------------- notes ---------------- */
 .notes{padding:72px 0 8px;border-top:1px solid var(--line);margin-top:56px}
