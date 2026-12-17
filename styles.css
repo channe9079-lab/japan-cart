@@ -612,7 +612,7 @@ main{max-width:1180px;margin:0 auto;padding:0 28px}
   .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding:56px 0 48px}
   .hero__vert{display:none}
   .hero__seal{display:none}
-  .hero__tex{left:-40px;right:-40px;height:440px;top:-48px}
+  .hero__tex{left:0;right:0;height:440px;top:-48px}
   .ratecard{max-width:520px}
   .manual__grid{grid-template-columns:1fr 1fr .7fr 1fr;grid-template-areas:"name price qty kind" "btn btn btn btn"}
   .manual__btn{grid-area:btn;margin-top:2px}
@@ -630,7 +630,7 @@ main{max-width:1180px;margin:0 auto;padding:0 28px}
   .mast__save{display:none}
   .brand__txt i{display:none}
   .hero{padding:40px 0 36px;gap:28px}
-  .hero__tex{left:-24px;right:-24px;top:-40px;height:360px;background-size:28px 28px}
+  .hero__tex{left:0;right:0;top:-40px;height:360px;background-size:28px 28px}
   .hero__kicker{gap:12px;margin-bottom:18px}
   .stamprow{justify-content:flex-start;margin:-2px 0 18px;gap:7px}
   .stamp{font-size:10px;letter-spacing:.12em}
