@@ -128,7 +128,7 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   align-items:start;
 }
 .hero::before{
-  content:"";position:absolute;z-index:0;top:-70px;left:-260px;right:-260px;height:640px;
+  content:"";position:absolute;z-index:0;top:-70px;left:0;right:0;height:640px;
   background-image:var(--seigaiha);background-size:56px 56px;
   opacity:.85;pointer-events:none;
   -webkit-mask-image:radial-gradient(58% 62% at 46% 30%,#000 0,rgba(0,0,0,.5) 46%,transparent 78%);
@@ -817,7 +817,7 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   .brand__txt i{display:none}
   .hero{display:block;padding:38px 0 96px}
   .hero__rail{display:none}
-  .hero::before{top:-40px;left:-120px;right:-120px;height:420px;background-size:48px 48px;opacity:.5}
+  .hero::before{top:-40px;left:0;right:0;height:420px;background-size:48px 48px;opacity:.5}
   .hero__art{display:none}
   .hero__quote{display:none}
   .hero h1{font-size:clamp(36px,10.4vw,48px)}
@@ -833,7 +833,7 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   .ticket{margin-top:28px;max-width:none}
   .ticket__body{padding:18px 18px 20px}
   .ticket__perf{margin-left:-18px;margin-right:-18px}
-  .ticket__stamp{top:26px;right:2px;width:56px;height:56px;font-size:12px;opacity:.6}
+  .ticket__stamp{display:none}
   .ticket__num{font-size:40px}
   .block,.summary__inner{padding:20px;border-radius:14px}
   .block::before,.summary__inner::before{left:20px}
