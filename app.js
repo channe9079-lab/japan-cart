@@ -311,6 +311,7 @@
     pay.classList.toggle('is-done', c.refund > 0);
 
     var saveEl = $('#paySave');
+    $('#payLabel').textContent = c.refund > 0.5 ? '면세 적용 시 결제' : '결제 예상';
     if (c.refund > 0.5) {
       saveEl.hidden = false;
       $('#saveYen').textContent = yen(c.refund);
@@ -369,7 +370,12 @@
     var c = compute();
     if (!state.items.length) { toast('먼저 리스트에 뭔가 담아 주세요'); return; }
 
-    var W = 1080, H = 1350, P = 76;
+    var W = 1080, P = 76;
+    var rows = state.items.slice(0, 10);
+    var more = state.items.length - rows.length;
+    var rowH = 64, extraH = more > 0 ? 46 : 0;
+    var H = 340 + rows.length * rowH + extraH + 56 + 300 + 120;
+    if (H < 1010) H = 1010;
     var canvas = document.createElement('canvas');
     canvas.width = W; canvas.height = H;
     var x = canvas.getContext('2d');
@@ -409,7 +415,6 @@
     x.fillText('환율 100엔 = ' + rateLabel() + '원  ·  면세 기준 ' + fmt(MIN) + '엔(세전)', P, 272);
 
     // 품목
-    var rows = state.items.slice(0, 10);
     var y = 340;
     rows.forEach(function (it) {
       x.textAlign = 'left';
@@ -429,18 +434,18 @@
 
       x.strokeStyle = '#EDE7DA';
       x.beginPath(); x.moveTo(P, y + 22.5); x.lineTo(W - P, y + 22.5); x.stroke();
-      y += 62;
+      y += rowH;
     });
-    if (state.items.length > rows.length) {
+    if (more > 0) {
       x.textAlign = 'left';
       x.fillStyle = '#96907F';
       x.font = '500 21px ' + SANS;
-      x.fillText('외 ' + (state.items.length - rows.length) + '개 품목', P, y + 6);
-      y += 40;
+      x.fillText('외 ' + more + '개 품목', P, y + 6);
+      y += extraH;
     }
 
     // 합계 박스
-    var by = Math.max(y + 34, 800);
+    var by = y + 56;
     var bh = 300;
     x.fillStyle = '#FFFDF9';
     x.strokeStyle = '#E2DBCC';
@@ -477,10 +482,12 @@
     x.fillText(c.refund > 0 ? '면세 적용 시 결제' : '결제 예상', ix, iy + 132);
     x.fillStyle = '#141414';
     x.font = '800 54px ' + SANS;
-    x.fillText('¥' + fmt(c.payable), ix, iy + 194);
+    var amountTxt = '¥' + fmt(c.payable);
+    x.fillText(amountTxt, ix, iy + 194);
+    var amountW = x.measureText(amountTxt).width;
     x.fillStyle = '#6F6A60';
     x.font = '600 24px ' + SANS;
-    x.fillText('약 ' + won(c.payable * rate.per1), ix + x.measureText('¥' + fmt(c.payable)).width + 14, iy + 194);
+    x.fillText('약 ' + won(c.payable * rate.per1), ix + amountW + 16, iy + 188);
 
     // 상태 배지
     var label = c.refund > 0
@@ -516,7 +523,7 @@
       a.click();
       a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
-      toast('이미지로 저장했어요. 사진첩에서 확인하세요');
+      toast('이미지로 저장했어요');
     };
     if (canvas.toBlob) canvas.toBlob(done, 'image/png');
     else {
@@ -776,6 +783,7 @@
     if (location.hash.indexOf('#l=') === 0) {
       if (decode(location.hash.slice(3))) {
         try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        save();
         setTimeout(function () { toast('공유된 리스트를 불러왔어요'); }, 600);
       }
     }
