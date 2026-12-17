@@ -36,7 +36,7 @@
   --mast-h:66px;
   --shadow:0 1px 2px rgba(26,25,23,.03),0 10px 26px -20px rgba(26,25,23,.35);
 
-  --seigaiha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cdefs%3E%3Cpath id='f' d='M-30 0a30 30 0 0 1 60 0M-22 0a22 22 0 0 1 44 0M-15 0a15 15 0 0 1 30 0M-7 0a7 7 0 0 1 14 0'/%3E%3C/defs%3E%3Cg fill='none' stroke='%231D3557' stroke-opacity='.09' stroke-width='.7'%3E%3Cuse href='%23f' x='-30' y='0'/%3E%3Cuse href='%23f' x='30' y='0'/%3E%3Cuse href='%23f' x='90' y='0'/%3E%3Cuse href='%23f' x='0' y='30'/%3E%3Cuse href='%23f' x='60' y='30'/%3E%3Cuse href='%23f' x='-30' y='60'/%3E%3Cuse href='%23f' x='30' y='60'/%3E%3Cuse href='%23f' x='90' y='60'/%3E%3Cuse href='%23f' x='0' y='90'/%3E%3Cuse href='%23f' x='60' y='90'/%3E%3C/g%3E%3C/svg%3E");
+  --seigaiha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cdefs%3E%3Cpath id='f' d='M-30 0a30 30 0 0 1 60 0M-22 0a22 22 0 0 1 44 0M-15 0a15 15 0 0 1 30 0M-7 0a7 7 0 0 1 14 0'/%3E%3C/defs%3E%3Cg fill='none' stroke='%231D3557' stroke-opacity='.05' stroke-width='.7'%3E%3Cuse href='%23f' x='-30' y='0'/%3E%3Cuse href='%23f' x='30' y='0'/%3E%3Cuse href='%23f' x='90' y='0'/%3E%3Cuse href='%23f' x='0' y='30'/%3E%3Cuse href='%23f' x='60' y='30'/%3E%3Cuse href='%23f' x='-30' y='60'/%3E%3Cuse href='%23f' x='30' y='60'/%3E%3Cuse href='%23f' x='90' y='60'/%3E%3Cuse href='%23f' x='0' y='90'/%3E%3Cuse href='%23f' x='60' y='90'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 *,*::before,*::after{box-sizing:border-box}
@@ -45,12 +45,11 @@ html,body{margin:0;padding:0}
 body{
   background-color:var(--washi);
   background-image:
-    var(--seigaiha),
-    radial-gradient(900px 520px at 92% -10%, rgba(217,56,30,.055), transparent 62%),
-    radial-gradient(780px 520px at -6% 4%, rgba(29,53,87,.05), transparent 62%);
-  background-size:60px 60px,auto,auto;
-  background-repeat:repeat,no-repeat,no-repeat;
-  background-attachment:fixed,fixed,fixed;
+    radial-gradient(900px 520px at 92% -10%, rgba(217,56,30,.05), transparent 62%),
+    radial-gradient(780px 520px at -6% 4%, rgba(29,53,87,.045), transparent 62%);
+  background-size:auto,auto;
+  background-repeat:no-repeat,no-repeat;
+  background-attachment:fixed,fixed;
   color:var(--ink);
   font-family:var(--sans);
   font-size:16px;
@@ -125,13 +124,20 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   display:grid;
   grid-template-columns:46px minmax(0,1.06fr) minmax(360px,.9fr);
   gap:0 40px;
-  padding:66px 0 176px;
+  padding:66px 0 186px;
   align-items:start;
 }
-.hero__art{
-  position:absolute;z-index:0;left:0;right:0;bottom:0;height:260px;pointer-events:none;
+.hero::before{
+  content:"";position:absolute;z-index:0;top:-70px;left:-260px;right:-260px;height:640px;
+  background-image:var(--seigaiha);background-size:56px 56px;
+  opacity:.55;pointer-events:none;
+  -webkit-mask-image:radial-gradient(58% 62% at 46% 30%,#000 0,rgba(0,0,0,.5) 46%,transparent 78%);
+  mask-image:radial-gradient(58% 62% at 46% 30%,#000 0,rgba(0,0,0,.5) 46%,transparent 78%);
 }
-.hero__art svg{width:100%;height:100%;display:block}
+.hero__art{
+  position:absolute;z-index:0;right:-18px;bottom:16px;width:min(760px,58%);height:330px;pointer-events:none;
+}
+.hero__art svg{width:100%;height:100%;display:block;opacity:.95}
 .hero__rail{
   grid-column:1;display:flex;flex-direction:column;align-items:center;gap:14px;
   padding-top:2px;
@@ -282,7 +288,7 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
 .rateform__row input.is-bad{border-color:var(--verm);box-shadow:0 0 0 3px var(--verm-soft)}
 .rateform__hint{margin:9px 0 0;font-size:11px;color:var(--muted-2);line-height:1.55}
 .ticket__stamp{
-  position:absolute;top:34px;right:-13px;z-index:2;
+  position:absolute;top:104px;right:-17px;z-index:2;
   width:64px;height:64px;border-radius:50%;
   display:grid;place-items:center;
   border:2px solid var(--verm);color:var(--verm);
@@ -743,7 +749,7 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   .hero__copy{grid-column:2}
   .ticket{grid-column:2;margin-top:34px;max-width:520px}
   .ticket__stamp{right:6px}
-  .hero__art{height:210px;opacity:.85}
+  .hero__art{width:70%;height:250px;bottom:0}
   .manual__grid{grid-template-columns:1fr 1fr .7fr 1fr;grid-template-areas:"name price qty kind" "btn btn btn btn"}
   .manual__btn{grid-area:btn;margin-top:2px}
   .fld--name{grid-area:name}.fld--qty{grid-area:qty}.fld--kind{grid-area:kind}
@@ -760,9 +766,10 @@ main{max-width:1180px;margin:0 auto;padding:0 28px;position:relative}
   .mast__in{padding:0 18px;height:58px}
   .mast__save{display:none}
   .brand__txt i{display:none}
-  .hero{display:block;padding:38px 0 120px}
+  .hero{display:block;padding:38px 0 96px}
   .hero__rail{display:none}
-  .hero__art{height:150px}
+  .hero::before{top:-40px;left:-120px;right:-120px;height:420px;background-size:48px 48px;opacity:.5}
+  .hero__art{display:none}
   .hero h1{font-size:clamp(36px,10.4vw,48px)}
   .eyebrow{margin-bottom:16px;gap:5px}
   .eyebrow__jp{font-size:12px;letter-spacing:.2em}
